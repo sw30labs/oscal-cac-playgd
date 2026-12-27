@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>oscal-cac-playgd — repository profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{--paper:#f5f5f5;--ink:#2d3142;--muted:#4f5d75;--soft:#5c6578;--accent:#eb6c36;--accent-ink:#b84312;--link:#2e5aa8;--rule:rgba(45,49,66,.10)}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;line-height:1.55;background:var(--paper)}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:6px 10px;z-index:2}
+.skip:focus{left:8px}
+.banner{background:var(--ink);color:var(--paper);font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 28px;display:flex;gap:24px;justify-content:space-between;flex-wrap:wrap}
+.page{max-width:1096px;margin:0 auto;padding:36px 28px 80px;width:100%}
+.titleblock{padding:28px 0 22px;border-bottom:1px solid var(--rule)}
+.eyebrow,.fig-eyebrow{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.005em;margin:4px 0 14px}
+h3{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:14px;margin:22px 0 8px}
+p{margin:0 0 10px;color:var(--ink)}
+.subtitle{color:var(--muted);font-size:14px;max-width:680px;overflow-wrap:anywhere}
+.toc{margin:22px 0 0;padding:14px 0 0}
+.toc ol{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}
+.toc li{margin:0 0 4px;break-inside:avoid}
+.toc a{color:var(--link);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.control-page{margin:30px 0 6px;padding:22px 24px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.control-page h2{margin:0 0 8px;font-size:15px}
+.control{width:100%;border-collapse:collapse;margin-top:10px;table-layout:fixed}
+.control th{text-align:left;font-weight:500;color:var(--soft);font-size:11px;font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px 6px 0;vertical-align:top;width:190px}
+.control td{padding:6px 0;border-bottom:1px solid var(--rule);color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+.control tr:last-child td{border-bottom:0}
+.view{margin-top:52px;padding-top:22px;border-top:1px solid var(--rule)}
+.view-head{display:flex;align-items:baseline;gap:14px;margin:0 0 12px}
+.view-letter{font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1;color:var(--soft);min-width:24px}
+.view-head .fig-eyebrow{margin-bottom:4px}
+.view-head h2{margin:2px 0 0}
+.auth .view-head{margin-bottom:14px}
+.summary{}
+figure{margin:0 0 44px;padding:0}
+.auth figure,.appendix figure{margin-top:26px}
+.view > figure:last-child{margin-bottom:0}
+figcaption{margin-top:12px;max-width:720px}
+figcaption p{color:var(--muted);font-size:13px;margin-bottom:6px}
+.fig-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+svg.fig{width:100%;min-width:1040px;height:auto;display:block;background:var(--paper);margin-top:14px}
+.fig-hint{display:none;margin:8px 0 0;color:var(--soft);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase}
+.lg-item{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:2px}
+text{font-family:Geist,system-ui,sans-serif}
+text.eyebrow{font-family:"Geist Mono",ui-monospace,monospace;font-size:7.5px;letter-spacing:.12em}
+text.name{font-size:12px;font-weight:600}
+text.sub{font-size:9px}
+text.key,text.mode{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px}
+text.label{font-family:"Geist Mono",ui-monospace,monospace;font-size:8px;letter-spacing:.08em}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;min-width:0}
+table.grid-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+table.grid-table caption{caption-side:top;text-align:left;font-weight:600;font-size:13px;margin:0 0 8px;color:var(--ink)}
+table.grid-table th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);padding:6px 12px 6px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:8px 12px 8px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+ul{margin:6px 0 14px;padding-left:18px}
+li{margin-bottom:5px}
+.ph{background:rgba(235,108,54,.12);color:var(--accent-ink);border-bottom:1px dashed var(--accent);padding:0 2px;border-radius:2px}
+.aside{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:15px;color:var(--muted);margin:40px 0;padding:0 0 0 18px;border-left:2px solid var(--accent)}
+.appendix{margin-top:0;padding-top:0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:12px}
+footer a{color:var(--link)}
+@media screen and (max-width:720px){
+html,body{overflow-x:hidden}
+.banner{padding:8px 16px;font-size:10px;letter-spacing:.08em;gap:6px}
+.page,main,section,figure,.view{padding-left:0;max-width:100%;min-width:0}
+.page{padding:20px 16px 56px}
+.titleblock{padding:20px 0 16px}
+.toc ol{columns:1}
+.control-page{padding:16px}
+.control,.control tbody,.control tr,.control th,.control td{display:block;width:100%}
+.control th{padding:8px 0 0;letter-spacing:.06em}
+.control td{padding:2px 0 8px}
+.view{margin-top:36px}
+.fig-scroll,.table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.fig-hint{display:block}
+table.grid-table{min-width:0;width:100%;margin-top:8px}
+table.grid-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+table.grid-table,table.grid-table tbody,table.grid-table tr,table.grid-table td{display:block;width:100%}
+table.grid-table tr{padding:10px 0;border-bottom:1px solid var(--rule)}
+table.grid-table td{padding:2px 0 8px;border-bottom:0;overflow-wrap:anywhere}
+table.grid-table td::before{content:attr(data-label);display:block;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 2px}
+table.grid-table tr:last-child{border-bottom:0}
+figcaption,figcaption p{max-width:100%}
+}
+@media print{
+.skip,.toc,.fig-hint{display:none}
+.banner,.control-page,svg.fig,.ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner{letter-spacing:.06em;font-size:10px;gap:12px;padding:6px 0}
+.page{max-width:none;padding:0}
+.titleblock{padding:12px 0 10px}
+.control-page{break-after:page;margin:14px 0 0;padding:12px 14px}
+.control th,.control td{padding:3px 0}
+.control-page h3{margin:10px 0 4px}
+.control-page ul{margin:4px 0 0}
+.view{break-before:page}
+.view:first-of-type{break-before:auto}
+h2,h3{break-after:avoid}
+figure,table,.table-wrap{break-inside:avoid}
+.fig-scroll{overflow:visible}
+svg.fig{min-width:0;width:100%;max-width:100%}
+}
+@page{size:A4;margin:12mm}
+
+</style>
+</head>
+<body><a class="skip" href="#sec-A">Skip to summary</a>
+<div class="banner"><span>Public — open-source repository · v0.1 · Draft</span><span>oscal-cac-playgd — repository profile</span>
+</div>
+<main class="page">
+<header class="titleblock">
+<div class="eyebrow">oscal-cac-playgd — repository profile
+</div>
+<h1>How oscal-cac-playgd works
+</h1>
+<p class="subtitle">Workflow, tech stack, authentication, data flows, records, and the LangGraph OSCAL Compliance-as-Code playground.
+</p>
+<nav class="toc" aria-label="Contents">
+<div class="eyebrow">Contents
+</div>
+<ol><li><a href="#sec-A">A · At a glance</a></li><li><a href="#sec-B">B · Workflow</a></li><li><a href="#sec-C">C · Tech stack</a></li><li><a href="#sec-D">D · Authentication</a></li><li><a href="#sec-E">E · Data flow (DFD level 0)</a></li><li><a href="#sec-F">F · Records (ERD level 0)</a></li><li><a href="#sec-G">G · Framework</a></li>
+</ol>
+</nav>
+</header>
+<section class="control-page" id="document-control">
+<h2>Document control
+</h2>
+<div class="table-wrap">
+<table class="control">
+<tbody>
+<tr><th scope="row">Document title</th><td>oscal-cac-playgd — repository profile</td>
+</tr>
+<tr><th scope="row">Document ID</th><td>RP-OSCAL-CAC-PLAYGD-20261227</td>
+</tr>
+<tr><th scope="row">Version and status</th><td>0.1 · Draft</td>
+</tr>
+<tr><th scope="row">Classification</th><td>Public — open-source repository</td>
+</tr>
+<tr><th scope="row">Prepared by</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Owner</th><td><span class="ph">[Add repository owner]</span></td>
+</tr>
+<tr><th scope="row">Reviewers</th><td><span class="ph">[Add reviewers]</span></td>
+</tr>
+<tr><th scope="row">Approver</th><td><span class="ph">[Add approver]</span></td>
+</tr>
+<tr><th scope="row">Distribution</th><td>Public repository readers</td>
+</tr>
+<tr><th scope="row">Source repository</th><td>sw30labs/oscal-cac-playgd (GitHub)</td>
+</tr>
+<tr><th scope="row">Ref</th><td>main</td>
+</tr>
+<tr><th scope="row">Commit</th><td>d840add747fb43bec8970a72815afed8801ad810</td>
+</tr>
+<tr><th scope="row">Snapshot date</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated on</th><td>2026-12-27</td>
+</tr>
+<tr><th scope="row">Generated with</th><td>profile-repo skill 1.1.0</td>
+</tr>
+<tr><th scope="row">Next review</th><td>When OSCAL catalogs or agent workflows change</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3>History
+</h3>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">Author</th><th scope="col">Change</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Version">0.1</td><td data-label="Date">2026-12-27</td><td data-label="Author">profile-repo skill 1.1.0</td><td data-label="Change">Initial repository profile from main snapshot d840add.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Built from repository contents only.</strong> Status reflects the 2026-12-27 snapshot.</li>
+</ul>
+</section>
+<section class="view summary" id="sec-A">
+<div class="view-head"><span class="view-letter" aria-hidden="true">A</span>
+<div>
+<div class="fig-eyebrow">A · At a glance
+</div>
+<h2>A Compliance-as-Code playground pairing NIST OSCAL catalogs with LangGraph and Typer CLI workflows
+</h2>
+</div>
+</div>
+<p>oscal-cac-playgd bundles digitized NIST OSCAL content (CSF 2.0, SP 800-171 Rev 3, SSP examples, 73 JSON and 39 YAML files) with a Python CLI built on LangGraph, LangChain, Typer, and Rich to query, evaluate, and experiment with machine-readable compliance controls.
+</p>
+<p>As of 2026-12-27, the repository is Apache-2.0 licensed and configured with Hatch, Ruff, and Mypy.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Dimension</th><th scope="col">Repository evidence (2026-12-27)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Dimension">Primary purpose</td><td data-label="Repository evidence (2026-12-27)">Query and experiment with NIST OSCAL compliance-as-code catalogs via AI agents</td>
+</tr>
+<tr><td data-label="Dimension">Runtime status</td><td data-label="Repository evidence (2026-12-27)">Running locally (Typer/Rich CLI + LangGraph/LangChain)</td>
+</tr>
+<tr><td data-label="Dimension">Bundled catalogs</td><td data-label="Repository evidence (2026-12-27)">NIST CSF v2.0, SP 800-171 Rev 3, SP 800-218, SSP examples in data/oscal-content/</td>
+</tr>
+<tr><td data-label="Dimension">License &amp; tooling</td><td data-label="Repository evidence (2026-12-27)">Apache-2.0; Hatch build, Ruff lint, Mypy type checks</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>Local OSCAL corpus.</strong> Stores official NIST OSCAL JSON/YAML catalogs locally for grounded control lookup.</li><li><strong>Agentic querying.</strong> Uses LangGraph and langchain-openai to reason over controls and SSP structures.</li>
+</ul>
+</section>
+<section class="view" id="sec-B">
+<figure id="oscal-cac-playgd-fig-workflow">
+<div class="view-head"><span class="view-letter" aria-hidden="true">B</span>
+<div>
+<div class="fig-eyebrow">B · Workflow
+</div>
+<h2>From operator query and local OSCAL catalogs through LangGraph reasoning to terminal output
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-cac-playgd-fig-workflow-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-cac-playgd-fig-workflow-t">oscal-cac-playgd query workflow</title>
+
+<desc>Flow from operator CLI prompt and NIST OSCAL files through LangGraph and LLM to Rich report.</desc>
+
+<defs>
+<marker id="oscal-cac-playgd-fig-workflow-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-cac-playgd-fig-workflow-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M208,64 L304,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-cac-playgd-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="oscal->cli"/>
+<path d="M140,168 L140,160 Q140,152 148,152 L568,152" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-workflow-arrowstart-link)" marker-end="url(#oscal-cac-playgd-fig-workflow-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="llm->graph"/>
+<path d="M404,104 L404,112 Q404,120 412,120 L568,120" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-cac-playgd-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="cli->graph"/>
+<path d="M736,120 L892,120 Q900,120 900,112 L900,104" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-end="url(#oscal-cac-playgd-fig-workflow-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="graph->out"/>
+<path d="M916,104 L916,168" fill="none" stroke="#eb6c36" stroke-width="1.25" marker-end="url(#oscal-cac-playgd-fig-workflow-arrow-accent)" stroke-linejoin="round" stroke-linecap="round" data-edge="out->user"/>
+<rect x="40" y="24" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">CATALOGS</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">NIST OSCAL data</text>
+
+<text x="50" y="75" class="sub" fill="#4f5d75">CSF 2.0, SP 800-171</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">JSON &amp; YAML files</text>
+
+<rect x="40" y="168" width="168" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">MODEL API</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">OpenAI-compat LLM</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">langchain-openai</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">Control reasoning</text>
+
+<rect x="304" y="24" width="168" height="80" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="314" y="50" class="eyebrow" fill="#5c6578">1 · CLI</text>
+
+<text x="314" y="61" class="name" fill="#2d3142">Typer entry</text>
+
+<text x="314" y="75" class="sub" fill="#4f5d75">Parses prompt &amp;</text>
+
+<text x="314" y="86.5" class="sub" fill="#4f5d75">loads catalog scope</text>
+
+<rect x="568" y="24" width="168" height="224" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="578" y="122" class="eyebrow" fill="#5c6578">2 · REASON</text>
+
+<text x="578" y="133" class="name" fill="#2d3142">LangGraph agent</text>
+
+<text x="578" y="147" class="sub" fill="#4f5d75">Retrieves controls</text>
+
+<text x="578" y="158.5" class="sub" fill="#4f5d75">Maps requirements</text>
+
+<rect x="832" y="24" width="168" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="842" y="50" class="eyebrow" fill="#5c6578">3 · RENDER</text>
+
+<text x="842" y="61" class="name" fill="#2d3142">Rich output</text>
+
+<text x="842" y="75" class="sub" fill="#4f5d75">Structured control</text>
+
+<text x="842" y="86.5" class="sub" fill="#4f5d75">guidance &amp; JSON</text>
+
+<rect x="832" y="168" width="168" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="842" y="194" class="eyebrow" fill="#5c6578">PRACTITIONER</text>
+
+<text x="842" y="205" class="name" fill="#2d3142">Compliance eng</text>
+
+<text x="842" y="219" class="sub" fill="#4f5d75">Reviews mapped</text>
+
+<text x="842" y="230.5" class="sub" fill="#4f5d75">OSCAL controls</text>
+
+<rect x="228" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="254.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">CATALOGS</text>
+
+<rect x="324" y="136" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="353.48" y="146" class="label" fill="#2e5aa8" text-anchor="middle">INFERENCE</text>
+
+<rect x="468" y="124" width="37.2" height="14" fill="#f5f5f5"/>
+<text x="486.6" y="134" class="label" fill="#4f5d75" text-anchor="middle">QUERY</text>
+
+<rect x="792" y="124" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="816.04" y="134" class="label" fill="#4f5d75" text-anchor="middle">RESULTS</text>
+
+<rect x="920" y="128" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="941.32" y="138" class="label" fill="#eb6c36" text-anchor="middle">REPORT</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item"><span class="sw" style="background:#ffffff;border:1px solid #2d3142"></span>Step</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#eb6c36" stroke-width="1.25"/></svg>
+Key flow</span>
+</div>
+<figcaption>
+<p>All OSCAL catalogs reside locally in data/oscal-content/; only LLM reasoning crosses the network boundary.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-C">
+<figure id="oscal-cac-playgd-fig-stack">
+<div class="view-head"><span class="view-letter" aria-hidden="true">C</span>
+<div>
+<div class="fig-eyebrow">C · Tech stack
+</div>
+<h2>Typer/Rich CLI, LangGraph/LangChain agent stack, and bundled NIST OSCAL JSON/YAML catalogs
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 340" role="img" aria-labelledby="oscal-cac-playgd-fig-stack-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-cac-playgd-fig-stack-t">oscal-cac-playgd technology stack</title>
+
+<desc>Layered stack from Typer/Rich CLI through LangGraph to local OSCAL content.</desc>
+
+<rect x="24" y="20" width="992" height="92" rx="6" fill="#ffffff" stroke="#2d3142"/>
+<text x="40" y="46" class="name" fill="#2d3142">CLI interface</text>
+
+<text x="40" y="62" class="sub" fill="#4f5d75">Command parsing and terminal formatting</text>
+
+<rect x="40" y="72" width="119" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="86" class="key" fill="#2d3142">typer 
+<tspan fill="#5c6578">&gt;=0.12.0</tspan></text>
+
+<text x="48" y="97" class="sub" fill="#4f5d75">CLI commands</text>
+
+<rect x="169" y="72" width="131" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="177" y="86" class="key" fill="#2d3142">rich 
+<tspan fill="#5c6578">&gt;=13.0.0</tspan></text>
+
+<text x="177" y="97" class="sub" fill="#4f5d75">Formatted console tables</text>
+
+<rect x="310" y="72" width="169" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="318" y="86" class="key" fill="#2d3142">python-dotenv 
+<tspan fill="#5c6578">&gt;=1.0.0</tspan></text>
+
+<text x="318" y="97" class="sub" fill="#4f5d75">Env configuration</text>
+
+<rect x="24" y="124" width="992" height="92" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="40" y="150" class="name" fill="#2d3142">Agent orchestration</text>
+
+<text x="40" y="166" class="sub" fill="#4f5d75">Graph workflows and LLM adapters</text>
+
+<rect x="40" y="176" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="190" class="key" fill="#2d3142">langgraph 
+<tspan fill="#5c6578">&gt;=0.2.0</tspan></text>
+
+<text x="48" y="201" class="sub" fill="#4f5d75">Stateful control workflows</text>
+
+<rect x="190" y="176" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="198" y="190" class="key" fill="#2d3142">langchain 
+<tspan fill="#5c6578">&gt;=0.3.0</tspan></text>
+
+<text x="198" y="201" class="sub" fill="#4f5d75">Chains and tools</text>
+
+<rect x="341" y="176" width="140" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="349" y="190" class="key" fill="#2d3142">lc-openai 
+<tspan fill="#5c6578">&gt;=0.2.0</tspan></text>
+
+<text x="349" y="201" class="sub" fill="#4f5d75">langchain-openai client</text>
+
+<rect x="24" y="228" width="992" height="92" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="40" y="254" class="name" fill="#2d3142">Compliance corpus</text>
+
+<text x="40" y="270" class="sub" fill="#4f5d75">NIST OSCAL models in JSON/YAML</text>
+
+<rect x="40" y="280" width="162" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.28)"/>
+<text x="48" y="294" class="key" fill="#2d3142">OSCAL data 
+<tspan fill="#5c6578">112 files</tspan></text>
+
+<text x="48" y="305" class="sub" fill="#4f5d75">CSF 2.0, SP 800-171, SSPs</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<figcaption>
+<p>Version constraints come directly from pyproject.toml as of 2026-12-27.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view auth" id="sec-D">
+<div class="view-head"><span class="view-letter" aria-hidden="true">D</span>
+<div>
+<div class="fig-eyebrow">D · Authentication
+</div>
+<h2>Local CLI execution with OpenAI-compatible API key loaded via environment/.env
+</h2>
+</div>
+</div>
+<p>oscal-cac-playgd runs locally as a developer CLI with no user sign-in. Model API credentials are supplied via environment variables or python-dotenv.
+</p>
+<div class="table-wrap">
+<table class="grid-table">
+<thead>
+<tr><th scope="col">Method</th><th scope="col">Used by</th><th scope="col">How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-label="Method">OS user / local CLI</td><td data-label="Used by">Typer CLI</td><td data-label="How it works">Operator runs commands locally against bundled OSCAL catalogs.</td>
+</tr>
+<tr><td data-label="Method">API key (env / .env)</td><td data-label="Used by">langchain-openai</td><td data-label="How it works">Loaded via python-dotenv for OpenAI-compatible LLM calls.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul><li><strong>What is enforced.</strong> No credentials are committed; OSCAL catalogs are read-only local data.</li><li><strong>What is missing.</strong> No automated CI workflow in the repository.</li>
+</ul>
+</section>
+<section class="view" id="sec-E">
+<figure id="oscal-cac-playgd-fig-dfd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">E</span>
+<div>
+<div class="fig-eyebrow">E · Data flow (DFD level 0)
+</div>
+<h2>Context diagram: compliance engineer and model API around the local OSCAL playground
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-cac-playgd-fig-dfd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-cac-playgd-fig-dfd-t">oscal-cac-playgd level 0 data flow diagram</title>
+
+<desc>System boundary with compliance engineer and OpenAI-compatible LLM.</desc>
+
+<defs>
+<marker id="oscal-cac-playgd-fig-dfd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-cac-playgd-fig-dfd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+</defs>
+
+<path d="M248,208 L416,208" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-dfd-arrowstart-muted)" marker-end="url(#oscal-cac-playgd-fig-dfd-arrow-muted)" stroke-linejoin="round" stroke-linecap="round" data-edge="user->sys"/>
+<path d="M624,208 L792,208" fill="none" stroke="#2e5aa8" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-dfd-arrowstart-link)" marker-end="url(#oscal-cac-playgd-fig-dfd-arrow-link)" stroke-linejoin="round" stroke-linecap="round" data-edge="sys->llm"/>
+<rect x="40" y="168" width="208" height="80" rx="6" fill="#4f5d75" fill-opacity="0.10" stroke="#5c6578"/>
+<text x="50" y="194" class="eyebrow" fill="#5c6578">USER</text>
+
+<text x="50" y="205" class="name" fill="#2d3142">Compliance eng</text>
+
+<text x="50" y="219" class="sub" fill="#4f5d75">Asks control &amp; SSP</text>
+
+<text x="50" y="230.5" class="sub" fill="#4f5d75">questions via CLI</text>
+
+<rect x="416" y="168" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="426" y="194" class="eyebrow" fill="#5c6578">PROCESS 0</text>
+
+<text x="426" y="205" class="name" fill="#2d3142">OSCAL Playground</text>
+
+<text x="426" y="219" class="sub" fill="#4f5d75">Typer + LangGraph</text>
+
+<text x="426" y="230.5" class="sub" fill="#4f5d75">Local NIST catalogs</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.03" stroke="#2d3142" stroke-opacity="0.30"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">MODEL API</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">LLM endpoint</text>
+
+<text x="802" y="219" class="sub" fill="#4f5d75">OpenAI-compatible</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">inference server</text>
+
+<rect x="304" y="192" width="58.96" height="14" fill="#f5f5f5"/>
+<text x="333.48" y="202" class="label" fill="#4f5d75" text-anchor="middle">CLI QUERY</text>
+
+<rect x="684" y="192" width="48.08" height="14" fill="#f5f5f5"/>
+<text x="708.04" y="202" class="label" fill="#2e5aa8" text-anchor="middle">PROMPTS</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(79,93,117,0.10);border:1px solid #5c6578"></span>Person</span><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.03);border:1px solid rgba(45,49,66,0.30)"></span>Outside system</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#2e5aa8" stroke-width="1.25"/></svg>
+crosses the system edge</span>
+</div>
+<figcaption>
+<p>Bundled NIST OSCAL files stay inside Process 0.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view" id="sec-F">
+<figure id="oscal-cac-playgd-fig-erd">
+<div class="view-head"><span class="view-letter" aria-hidden="true">F</span>
+<div>
+<div class="fig-eyebrow">F · Records (ERD level 0)
+</div>
+<h2>OSCAL compliance entities linking catalogs, control groups, controls, and SSP implementations
+</h2>
+</div>
+</div>
+<div class="fig-scroll">
+<svg class="fig" viewBox="0 0 1040 272" role="img" aria-labelledby="oscal-cac-playgd-fig-erd-t" xmlns="http://www.w3.org/2000/svg">
+<title id="oscal-cac-playgd-fig-erd-t">oscal-cac-playgd level 0 entity-relationship diagram</title>
+
+<desc>Crow&#x27;s-foot ERD of OscalCatalog, ControlGroup, Control, and SystemSecurityPlan.</desc>
+
+<defs>
+<marker id="oscal-cac-playgd-fig-erd-arrow-muted" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrowstart-muted" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#4f5d75"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrow-link" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrowstart-link" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#2e5aa8"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrow-soft" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrowstart-soft" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#5c6578"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrow-accent" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M0,1 L10,5 L0,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-arrowstart-accent" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,1 L0,5 L10,9 z" fill="#eb6c36"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-end-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-end-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="5" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-end-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,6 L16,0 M4,6 L16,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-end-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M10,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M2,6 L10,0 M2,6 L10,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-end-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="4" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,6 L4,0 M12,6 L4,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-start-one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-start-zero_one" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M4,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<circle cx="11" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-start-many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M12,6 L0,0 M12,6 L0,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-start-one_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<path d="M6,0 V12" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,6 L6,0 M14,6 L6,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+
+<marker id="oscal-cac-playgd-fig-erd-erd-start-zero_many" viewBox="0 0 16 12" markerWidth="20" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto">
+<circle cx="12" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M4,6 L12,0 M4,6 L12,12" fill="none" stroke="#4f5d75" stroke-width="1.25"/></marker>
+</defs>
+
+<path d="M248,64 L416,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-erd-erd-start-one)" marker-end="url(#oscal-cac-playgd-fig-erd-erd-end-one_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="cat->grp"/>
+<path d="M624,64 L792,64" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-erd-erd-start-one)" marker-end="url(#oscal-cac-playgd-fig-erd-erd-end-one_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="grp->ctrl"/>
+<path d="M896,104 L896,168" fill="none" stroke="#4f5d75" stroke-width="1.25" marker-start="url(#oscal-cac-playgd-fig-erd-erd-start-one_many)" marker-end="url(#oscal-cac-playgd-fig-erd-erd-end-zero_many)" stroke-linejoin="round" stroke-linecap="round" data-edge="ctrl->ssp"/>
+<rect x="40" y="24" width="208" height="80" rx="6" fill="#eb6c36" fill-opacity="0.10" stroke="#eb6c36"/>
+<text x="50" y="50" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="50" y="61" class="name" fill="#2d3142">OscalCatalog</text>
+
+<text x="50" y="75" class="key" fill="#2d3142">uuid, title, version</text>
+
+<text x="50" y="86.5" class="sub" fill="#4f5d75">CSF / SP 800-171</text>
+
+<rect x="416" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="426" y="50" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="426" y="61" class="name" fill="#2d3142">ControlGroup</text>
+
+<text x="426" y="75" class="key" fill="#2d3142">id, title</text>
+
+<text x="426" y="86.5" class="sub" fill="#4f5d75">Control family</text>
+
+<rect x="792" y="24" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="50" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="802" y="61" class="name" fill="#2d3142">Control</text>
+
+<text x="802" y="75" class="key" fill="#2d3142">id, props, parts</text>
+
+<text x="802" y="86.5" class="sub" fill="#4f5d75">Requirement unit</text>
+
+<rect x="792" y="168" width="208" height="80" rx="6" fill="#2d3142" fill-opacity="0.05" stroke="#4f5d75"/>
+<text x="802" y="194" class="eyebrow" fill="#5c6578">OSCAL</text>
+
+<text x="802" y="205" class="name" fill="#2d3142">SecurityPlan</text>
+
+<text x="802" y="219" class="key" fill="#2d3142">uuid, impl_reqs</text>
+
+<text x="802" y="230.5" class="sub" fill="#4f5d75">SSP mock-up / map</text>
+
+<rect x="312" y="48" width="42.64" height="14" fill="#f5f5f5"/>
+<text x="333.32" y="58" class="label" fill="#4f5d75" text-anchor="middle">GROUPS</text>
+
+<rect x="680" y="48" width="53.52" height="14" fill="#f5f5f5"/>
+<text x="706.76" y="58" class="label" fill="#4f5d75" text-anchor="middle">CONTAINS</text>
+
+<rect x="900" y="128" width="86.16" height="14" fill="#f5f5f5"/>
+<text x="943.08" y="138" class="label" fill="#4f5d75" text-anchor="middle">IMPLEMENTED IN</text>
+</svg>
+
+</div>
+<p class="fig-hint">Swipe sideways to see the full figure.
+</p>
+<div class="legend"><span class="lg-item"><span class="sw" style="background:rgba(235,108,54,0.10);border:1px solid #eb6c36"></span>Main output</span><span class="lg-item"><span class="sw" style="background:rgba(45,49,66,0.05);border:1px solid #4f5d75"></span>Data store</span><span class="lg-item">
+<svg width="22" height="8" aria-hidden="true">
+<line x1="0" y1="4" x2="22" y2="4" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Internal</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<line x1="0" y1="6" x2="12" y2="6" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M16,6 L28,1 M16,6 L28,11" fill="none" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M12,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Crow's foot: one / many</span><span class="lg-item">
+<svg width="28" height="12" aria-hidden="true">
+<circle cx="6" cy="6" r="3.5" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.25"/>
+<path d="M14,1 V11" fill="none" stroke="#4f5d75" stroke-width="1.25"/></svg>
+Circle: optional</span>
+</div>
+<figcaption>
+<p>Conceptual OSCAL model matching data/oscal-content/ JSON and YAML files.
+</p>
+</figcaption>
+</figure>
+</section>
+<section class="view appendix" id="sec-G">
+<div class="view-head"><span class="view-letter" aria-hidden="true">G</span>
+<div>
+<div class="fig-eyebrow">G · Framework
+</div>
+<h2>LangGraph and LangChain over NIST OSCAL machine-readable compliance models
+</h2>
+</div>
+</div>
+<p>Uses LangGraph (&gt;=0.2.0), LangChain (&gt;=0.3.0), and Typer (&gt;=0.12.0). Version currency was not checked online during this snapshot.
+</p>
+</section>
+<footer>
+<p><strong>Sources.</strong> sw30labs/oscal-cac-playgd commit d840add (2026-12-27): pyproject.toml, data/oscal-content/.
+</p>
+<p><a href="https://github.com/sw30labs/oscal-cac-playgd">Repository on GitHub</a> · <a href="https://pages.nist.gov/OSCAL/">NIST OSCAL</a>
+</p>
+<p>2026-12-27
+</p>
+</footer>
+</main>
+</body>
+</html>
